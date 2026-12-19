@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-tracepath"
+version = "0.1.0"
+description = "Offline OTLP trace critical-path, self-time, and regression-diff oracle for CI performance gates by Baysöz Labs."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = ["opentelemetry", "otlp", "tracing", "observability", "critical-path", "performance", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+tracepath = "baysoz_tracepath.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-tracepath"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-tracepath"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-tracepath/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_tracepath"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

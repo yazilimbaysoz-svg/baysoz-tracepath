@@ -1,0 +1,96 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "frontend"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "manual"},
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "GET /checkout",
+              "kind": 2,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000100000000",
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000001",
+              "name": "render",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000060000000",
+              "endTimeUnixNano": "1700000000095000000",
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000005",
+              "parentSpanId": "0000000000000004",
+              "name": "template",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000065000000",
+              "endTimeUnixNano": "1700000000090000000",
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "db"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "manual"},
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "db.query",
+              "kind": 3,
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000050000000",
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "cache"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "manual"},
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "cache.get",
+              "kind": 3,
+              "startTimeUnixNano": "1700000000005000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
